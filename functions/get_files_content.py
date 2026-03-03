@@ -1,4 +1,6 @@
 import os
+from config import MAX_CHARS
+
 
 def get_file_content(working_directory: str, file_path: str) -> str:
     """function that can get the contents of a directory
@@ -10,7 +12,6 @@ def get_file_content(working_directory: str, file_path: str) -> str:
     Return:
         content: String. Content ofo the file
     """
-
     working_dir_abspath = os.path.abspath(working_directory)
     target_file = os.path.normpath(os.path.join(working_dir_abspath, file_path))
     valid_target_file = os.path.commonpath([working_dir_abspath, target_file]) == working_dir_abspath
@@ -22,3 +23,10 @@ def get_file_content(working_directory: str, file_path: str) -> str:
 
     if not is_a_file:
         return f'Error: File not found or is not a regular file: "{file_path}"'
+
+    with open(target_file, "r") as f:
+        content = f.read(MAX_CHARS)
+        if f.read(1):
+            content += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
+
+    return content
