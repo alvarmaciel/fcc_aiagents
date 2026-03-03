@@ -1,0 +1,20 @@
+import os
+
+def get_file_content(working_directory: str, file_path: str) -> str:
+    """function that can get the contents of a directory
+
+    Args:
+       working_directory: String. Directory root harcoded by us for the LLM.
+                           As a way of control the scope of action the Agent
+        dfile_path: String. file path to get
+    Return:
+        content: String. Content ofo the file
+    """
+
+    working_dir_abspath = os.path.abspath(working_directory)
+    target_file = os.path.normpath(os.path.join(working_dir_abspath, file_path))
+    valid_target_file = os.path.commonpath([working_dir_abspath, target_file]) == working_dir_abspath
+
+    if not valid_target_file:
+        return(f'Error: Cannot read "{file_path}" as it is outside the permitted working directory')
+
