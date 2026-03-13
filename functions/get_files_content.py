@@ -8,7 +8,7 @@ def get_file_content(working_directory: str, file_path: str) -> str:
     Args:
        working_directory: String. Directory root harcoded by us for the LLM.
                            As a way of control the scope of action the Agent
-        dfile_path: String. file path to get
+        file_path: String. file path to get
     Return:
         content: String. Content ofo the file
     """
